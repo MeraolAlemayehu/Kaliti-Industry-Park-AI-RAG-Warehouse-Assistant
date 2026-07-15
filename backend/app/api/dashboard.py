@@ -34,18 +34,4 @@ def stats(user: User = Depends(get_current_user), db: Session = Depends(get_db))
         .where(Conversation.user_id == user.id).order_by(Conversation.updated_at.desc()).limit(5)
     ).all()
 
-    return {
-        "total_users": db.execute(user_q).scalar_one(),
-        "total_organizations": db.execute(org_q).scalar_one(),
-        "total_documents": db.execute(doc_count()).scalar_one(),
-        "processed_documents": db.execute(doc_count("ready")).scalar_one(),
-        "pending_documents": db.execute(doc_count("pending")).scalar_one()
-            + db.execute(doc_count("processing")).scalar_one(),
-        "failed_documents": db.execute(doc_count("failed")).scalar_one(),
-        "recent_documents": [
-            {"id": r.id, "title": r.title, "status": r.status, "created_at": r.created_at} for r in recent_docs
-        ],
-        "recent_conversations": [
-            {"id": r.id, "title": r.title, "updated_at": r.updated_at} for r in recent_convs
-        ],
-    }
+  
