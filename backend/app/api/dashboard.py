@@ -34,4 +34,11 @@ def stats(user: User = Depends(get_current_user), db: Session = Depends(get_db))
         .where(Conversation.user_id == user.id).order_by(Conversation.updated_at.desc()).limit(5)
     ).all()
 
-  
+    return {
+        "documents": {
+            "total": db.execute(doc_count()).scalar_one(),
+            "ready": db.execute(doc_count("ready")).scalar_one(),
+            "processing": db.execute(doc_count("processing")).scalar_one(),
+            "failed": db.execute(doc_count("failed")).scalar_one(),    
+        }
+    }
