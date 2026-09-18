@@ -26,5 +26,4 @@ Answers are based only on the documents. Check important operational decisions a
 - **Organizations:** platform administrators create and deactivate organizations. Organization administrators see only their own.
 - **Audit log:** review sign-ins, uploads, deletions, permission changes, and assistant queries. Document and question text are not recorded.
 
-## Profile
-Update your name or change your password. Changing the password requires your current password.
+
