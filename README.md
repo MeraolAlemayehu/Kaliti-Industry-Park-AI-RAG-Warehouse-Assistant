@@ -51,4 +51,4 @@ docker-compose.yml
 
 ## Not yet built
 
-Password reset and invitations are built; these are not: role and permission matrix editor, document version upload, streaming answers, OCR, file encryption at rest, and a shared rate-limit store. See `docs/02-requirements.md` for the full list.
+Password reset and invitations are built; these are not: role and permission matrix editor, document version upload, streaming answers, OCR, file encryption at rest, and a shared rate-limit store.
